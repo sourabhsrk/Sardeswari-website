@@ -6,6 +6,25 @@
 .tcontainer {
     margin: 0 30px;
 }
+.tslider-container .swiper {
+    padding: 45px 8px 48px;
+}
+.tslider-container .swiper:focus,
+.tslider-container .swiper:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+.tslider-container .tcard {
+    box-sizing: border-box;
+    width: 100%;
+}
+.tslider-container .swiper-pagination-bullet {
+    background: #BD3336;
+    opacity: 0.35;
+}
+.tslider-container .swiper-pagination-bullet-active {
+    opacity: 1;
+}
 .theading {
     text-align: center;
     color: #BD3336;

@@ -2,69 +2,12 @@
 import ItemCard from "../Common/ItemCard";
 import PopItemStyles from "./PopularItems.module.css";
 import menuItems from "../../../public/cms/MenuItems.model.json";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
+import { A11y, Keyboard, Mousewheel, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
 
 export default function PopularItems() {
-  const settings = {
-    dots: true,
-    arrows: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    initialSlide: 0,
-    responsive: [
-      {
-        breakpoint: 1600,
-        settings: {
-          slidesToShow: 4,
-          slidesToScroll: 4,
-          infinite: true,
-          dots: true
-        }
-      },
-      {
-        breakpoint: 1285,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          infinite: true,
-          dots: true
-        }
-      },
-      {
-        breakpoint: 980,
-        settings: {
-          slidesToShow: 2.2,
-          slidesToScroll: 2,
-          initialSlide: 2
-        }
-      },
-      {
-        breakpoint: 738,
-        settings: {
-          slidesToShow: 1.5,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 530,
-        settings: {
-          slidesToShow: 1.2,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 470,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1
-        }
-      }
-    ]
-  };
   return (
     <div className={PopItemStyles.popItemSection}>
       <div className={PopItemStyles.popItemContainer}>
@@ -81,13 +24,31 @@ export default function PopularItems() {
           </div>
         </div>
         <div className={PopItemStyles.carousel}>
-          <Slider {...settings}>
-            {
-              Object.entries(menuItems['PopItems'].value)?.map(([key,item])=>{
-                return <ItemCard key={key} item={item}/>
-              })
-            }
-            </Slider>
+          <Swiper
+            modules={[A11y, Keyboard, Mousewheel, Pagination]}
+            keyboard={{ enabled: true, onlyInViewport: true }}
+            mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
+            pagination={{ clickable: true }}
+            aria-label="Top picks"
+            tabIndex={0}
+            loop
+            spaceBetween={20}
+            slidesPerView={1}
+            breakpoints={{
+              471: { slidesPerView: 1.2 },
+              531: { slidesPerView: 1.5 },
+              739: { slidesPerView: 2.2 },
+              981: { slidesPerView: 3 },
+              1286: { slidesPerView: 4 },
+              1601: { slidesPerView: 5 },
+            }}
+          >
+            {Object.entries(menuItems["PopItems"].value).map(([key, item]) => (
+              <SwiperSlide key={key}>
+                <ItemCard item={item} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </div>
