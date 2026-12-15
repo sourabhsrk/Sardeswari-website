@@ -15,7 +15,7 @@ type ItemCardProps = {
 }
 export default function ItemCard(props: ItemCardProps) {
   return (
-    <Card sx={{ width: '300px', borderRadius: '8px', height: '370px' }}>
+    <Card sx={{ width: '100%', maxWidth: '300px', borderRadius: '8px', height: '370px' }}>
       <CardActionArea>
         <CardMedia
           component="img"

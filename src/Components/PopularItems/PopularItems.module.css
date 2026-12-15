@@ -14,6 +14,25 @@
 .carousel {
   margin-top: 30px;
 }
+.carousel :global(.swiper) {
+  padding: 8px 8px 38px;
+}
+.carousel :global(.swiper:focus),
+.carousel :global(.swiper:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+.carousel :global(.swiper-slide) {
+  display: flex;
+  justify-content: center;
+}
+.carousel :global(.swiper-pagination-bullet) {
+  background: #BD3336;
+  opacity: 0.35;
+}
+.carousel :global(.swiper-pagination-bullet-active) {
+  opacity: 1;
+}
 .shortLine {
     width: 90px;
     height: 3px;
