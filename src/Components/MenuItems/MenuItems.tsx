@@ -7,9 +7,14 @@ import { MenuItemType} from "@/types/commonTypes";
 
 export default function MenuItems() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const itemCards = (key: string, item: any) => {
+  const itemCards = (key: string, item: any, defaultExpanded: boolean) => {
     return (
-      <Accordion defaultExpanded sx={{backgroundColor: '#F9F9F9'}} key={key}>
+      <Accordion
+        defaultExpanded={defaultExpanded}
+        slotProps={{ transition: { unmountOnExit: true } }}
+        sx={{backgroundColor: '#F9F9F9'}}
+        key={key}
+      >
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel1-content"
@@ -30,8 +35,8 @@ export default function MenuItems() {
   return (
     <div className="menuPage">
       <p className="note">Note: All the Dishes are pure vegetarian.</p>
-      {Object.entries(MenuCms)?.map(([key,item])=>{
-        return itemCards(key,item);
+      {Object.entries(MenuCms)?.map(([key,item], index)=>{
+        return itemCards(key,item,index === 0);
       })}
     </div>
   );

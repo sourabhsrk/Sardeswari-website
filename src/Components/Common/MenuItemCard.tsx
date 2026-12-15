@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { MenuItemType } from '@/types/commonTypes';
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 
@@ -17,7 +18,14 @@ export default function MenuItemCard({item}: MenuItemCardProps) {
         </div>
       </div>
       <div className="itemImage">
-        <img src={item?.imgsrc} alt={item?.altTxt}/>
+        <Image
+          src={item.imgsrc}
+          alt={item.altTxt}
+          width={200}
+          height={180}
+          sizes="(max-width: 600px) 140px, 200px"
+          loading="lazy"
+        />
       </div>
     </div>
   )

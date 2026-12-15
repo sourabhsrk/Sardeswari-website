@@ -1,5 +1,6 @@
 'use client';
 import Image from "next/image";
+import Link from "next/link";
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { useEffect, useState } from "react";
@@ -33,23 +34,23 @@ export default function Navbar() {
   return (
     <nav>
         <ul id="desktopNav" >
-            <li><a href="/"><Image src="/Logo.png" alt="logo" width="160" height="110"/></a></li>
-            <li className="hideOnMobile"><a href="/" style={{color: isBtnActive('/') ? 'darkOrange': ''}}>Home</a></li>
-            <li className="hideOnMobile"><a href="/about" style={{color: isBtnActive('/about') ? 'darkOrange': ''}}>About Us</a></li>
-            <li className="hideOnMobile"><a href="/menu" style={{color: isBtnActive('/menu') ? 'darkOrange': ''}}>Our Menu</a></li>
-            <li className="hideOnMobile"><a href="/gallery" style={{color: isBtnActive('/gallery') ? 'darkOrange': ''}}>Gallery</a></li>
-            <li className="hideOnMobile"><a href="/contact" style={{color: isBtnActive('/contact') ? 'darkOrange': ''}}>Contact</a></li>
-            <li className="hideOnMobile"><a href="/job" style={{color: isBtnActive('/job') ? 'darkOrange': ''}}>Job</a></li>
+            <li><Link href="/"><Image src="/Logo.png" alt="logo" width={160} height={110}/></Link></li>
+            <li className="hideOnMobile"><Link href="/" style={{color: isBtnActive('/') ? 'darkOrange': ''}}>Home</Link></li>
+            <li className="hideOnMobile"><Link href="/about" style={{color: isBtnActive('/about') ? 'darkOrange': ''}}>About Us</Link></li>
+            <li className="hideOnMobile"><Link href="/menu" style={{color: isBtnActive('/menu') ? 'darkOrange': ''}}>Our Menu</Link></li>
+            <li className="hideOnMobile"><Link href="/gallery" style={{color: isBtnActive('/gallery') ? 'darkOrange': ''}}>Gallery</Link></li>
+            <li className="hideOnMobile"><Link href="/contact" style={{color: isBtnActive('/contact') ? 'darkOrange': ''}}>Contact</Link></li>
+            <li className="hideOnMobile"><Link href="/job" style={{color: isBtnActive('/job') ? 'darkOrange': ''}}>Job</Link></li>
             <li className="hideOnDesktop" onClick={()=>setShowSideBar(true)}><MenuIcon sx={IconStyle}/></li>
         </ul>
         <ul className={showSideBar ? 'sideBar' : 'hideSideBar'}>
             <li onClick={()=>setShowSideBar(false)}><CloseIcon sx={IconStyle}/></li>
-            <li><a href="/" style={{color: isBtnActive('/') ? 'darkOrange': ''}}>Home</a></li>
-            <li><a href="/about" style={{color: isBtnActive('/about') ? 'darkOrange': ''}}>About Us</a></li>
-            <li><a href="/menu" style={{color: isBtnActive('/menu') ? 'darkOrange': ''}}>Our Menu</a></li>
-            <li><a href="/gallery" style={{color: isBtnActive('/gallery') ? 'darkOrange': ''}}>Gallery</a></li>
-            <li><a href="/contact" style={{color: isBtnActive('/contact') ? 'darkOrange': ''}}>Contact</a></li>
-            <li><a href="/job" style={{color: isBtnActive('/job') ? 'darkOrange': ''}}>Job</a></li>
+            <li><Link href="/" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/') ? 'darkOrange': ''}}>Home</Link></li>
+            <li><Link href="/about" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/about') ? 'darkOrange': ''}}>About Us</Link></li>
+            <li><Link href="/menu" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/menu') ? 'darkOrange': ''}}>Our Menu</Link></li>
+            <li><Link href="/gallery" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/gallery') ? 'darkOrange': ''}}>Gallery</Link></li>
+            <li><Link href="/contact" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/contact') ? 'darkOrange': ''}}>Contact</Link></li>
+            <li><Link href="/job" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/job') ? 'darkOrange': ''}}>Job</Link></li>
         </ul>
     </nav>
   )
