@@ -25,7 +25,7 @@ export default function Landing() {
       </h2>
       <h1 className={landingStyles.restaurantName}> Sardeswari</h1>
       <p className={landingStyles.ratingContainer}>
-        <span>155+</span>
+        <span>379+</span>
         <span className={landingStyles.starContainer}>
           {Array.from({ length: 5 }).map((_, index) => {
             if (index === 4) {
@@ -35,7 +35,7 @@ export default function Landing() {
           })}
         </span>
         <span>
-          4.4 reviews 
+          4.5 reviews 
           <a href="https://g.co/kgs/v9UhLeQ" target="_blank" className={landingStyles.googleReviewLink}>on google</a>
         </span>
       </p>

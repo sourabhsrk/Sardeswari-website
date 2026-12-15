@@ -14,6 +14,9 @@ export default function PageHeading({heading, src, altTxt}: headingProps) {
             src={src}
             alt={altTxt}
             fill
+            priority
+            sizes="100vw"
+            quality={45}
             style={{
             objectFit: "cover",
             }}
