@@ -1,9 +1,5 @@
-import * as React from 'react';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Typography from '@mui/material/Typography';
-import CardActionArea from '@mui/material/CardActionArea';
+import Image from 'next/image';
+import styles from './ItemCard.module.css';
 
 type ItemCardProps = {
   item: {
@@ -13,25 +9,23 @@ type ItemCardProps = {
     description: string;
   }
 }
-export default function ItemCard(props: ItemCardProps) {
+
+export default function ItemCard({ item }: ItemCardProps) {
   return (
-    <Card sx={{ width: '100%', maxWidth: '300px', borderRadius: '8px', height: '370px' }}>
-      <CardActionArea>
-        <CardMedia
-          component="img"
-          height="180"
-          image={props?.item?.imgsrc}
-          alt={props?.item?.altTxt}
+    <article className={styles.card}>
+      <div className={styles.imageBox}>
+        <Image
+          src={item.imgsrc}
+          alt={item.altTxt}
+          fill
+          sizes="300px"
+          className={styles.image}
         />
-        <CardContent>
-          <Typography gutterBottom variant="h5" component="div">
-            {props?.item?.name}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {props?.item?.description}
-          </Typography>
-        </CardContent>
-      </CardActionArea>
-    </Card>
+      </div>
+      <div className={styles.content}>
+        <h3 className={styles.name}>{item.name}</h3>
+        <p className={styles.description}>{item.description}</p>
+      </div>
+    </article>
   );
 }

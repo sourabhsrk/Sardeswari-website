@@ -5,6 +5,7 @@ import SeparationImage from "@/Components/SeparationImage/SeparationImage";
 import Services from "@/Components/Services/Services";
 import SocialMedia from "@/Components/SocialMedia/SocialMedia";
 import Testimonials from "@/Components/Testimonials/Testimonials";
+import UpcomingDishes from "@/Components/UpcomingDishes/UpcomingDishes";
 
 export default function Home() {
   return (
@@ -13,6 +14,8 @@ export default function Home() {
         autoPlay
         loop
         muted
+        playsInline
+        preload="metadata"
         disablePictureInPicture
         className="bgVideo"
       >
@@ -23,6 +26,9 @@ export default function Home() {
       <main className="content">
         <section id='hero'>
           <Landing />
+        </section>
+        <section id='upcomingDishes'>
+          <UpcomingDishes />
         </section>
         <section id='popularItems'>
           <PopularItems />

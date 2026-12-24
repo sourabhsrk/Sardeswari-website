@@ -1,7 +1,6 @@
-'use client';
+import Image from "next/image";
 import "./SocialMediaStyles.css";
-import InstagramIcon from '@mui/icons-material/Instagram';
-import FacebookIcon from '@mui/icons-material/Facebook';
+import { InstagramIcon, FacebookIcon } from "../Common/Icons";
 
 export default function SocialMedia() {
     const footerMedia = ['media7','media3','media8','media1','media4','media10'];
@@ -9,22 +8,32 @@ export default function SocialMedia() {
     <div className='mediaSection'>
       <h2 className="mediaHeading">Follow us on Instagram</h2>
       <div className="mediaLinks">
-        <div className="insta1" onClick={()=>window.open('https://www.instagram.com/sardeswari/')}>
-            <InstagramIcon sx={{fontSize: 40, color: "#BD3336"}}/>
-            <p>sardeswari</p>    
-        </div>
-        <div className="insta2" onClick={()=>window.open('https://www.instagram.com/sardeswarirestaurent/')}>
-            <InstagramIcon sx={{fontSize: 40, color: "#BD3336"}}/>
+        <a className="insta1" href="https://www.instagram.com/sardeswari/" target="_blank" rel="noopener noreferrer">
+            <InstagramIcon size={40} color="#BD3336"/>
+            <p>sardeswari</p>
+        </a>
+        <a className="insta2" href="https://www.instagram.com/sardeswarirestaurent/" target="_blank" rel="noopener noreferrer">
+            <InstagramIcon size={40} color="#BD3336"/>
             <p>sardeswarirestaurant</p>
-        </div>
-        <div className="facebook" onClick={()=>window.open('https://www.facebook.com/sardeswari.sardeswari')}>
-            <FacebookIcon sx={{fontSize: 40, color: "blue"}}/>
+        </a>
+        <a className="facebook" href="https://www.facebook.com/sardeswari.sardeswari" target="_blank" rel="noopener noreferrer">
+            <FacebookIcon size={40} color="blue"/>
             <p>Sardeswari Sardeswari</p>
-        </div>
+        </a>
       </div>
       <div className="mediaImages">
         {footerMedia?.map((filename,ind)=>{
-            return <img key={ind} src={`/SocialMediaImages/${filename}.jpg`} alt="media"/>
+            return (
+              <div key={ind} className="mediaImage">
+                <Image
+                  src={`/SocialMediaImages/${filename}.jpg`}
+                  alt="Sardeswari restaurant Instagram post"
+                  fill
+                  sizes="(max-width: 500px) 50vw, 17vw"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            )
         })}
       </div>
     </div>

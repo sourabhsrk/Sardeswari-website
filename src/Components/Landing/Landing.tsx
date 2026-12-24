@@ -1,27 +1,14 @@
-"use client";
-import { Typewriter } from "react-simple-typewriter";
+import SloganTypewriter from "./SloganTypewriter";
+import Link from "next/link";
 import landingStyles from "./Landing.module.css";
-import StarIcon from "@mui/icons-material/Star";
-import StarHalfIcon from '@mui/icons-material/StarHalf';
+import { StarIcon, StarHalfIcon } from "../Common/Icons";
 
 export default function Landing() {
   return (
     <div className={landingStyles.container}>
       <h2 className={landingStyles.slogan}>&quot; Savoring</h2>
       <h2 className={landingStyles.slogan}>
-        <Typewriter
-          words={[
-            'the Diversity of Indian Cuisine."',
-            'Tradition, one Bite at a Time."',
-          ]}
-          loop={true}
-          cursor
-          cursorStyle="|"
-          cursorColor="darkorange"
-          typeSpeed={100}
-          deleteSpeed={50}
-          delaySpeed={2000}
-        />
+        <SloganTypewriter />
       </h2>
       <h1 className={landingStyles.restaurantName}> Sardeswari</h1>
       <p className={landingStyles.ratingContainer}>
@@ -29,9 +16,9 @@ export default function Landing() {
         <span className={landingStyles.starContainer}>
           {Array.from({ length: 5 }).map((_, index) => {
             if (index === 4) {
-              return <StarHalfIcon key={index} sx={{fontSize: '1em'}}/>;
+              return <StarHalfIcon key={index} />;
             }
-            return <StarIcon key={index} sx={{fontSize: '1em'}}/>;
+            return <StarIcon key={index} />;
           })}
         </span>
         <span>
@@ -43,7 +30,7 @@ export default function Landing() {
         <p className={landingStyles.addressStyles}>Near Devlok Chowk, Across Nanda Devi</p>
         <p className={landingStyles.addressStyles}>Badrinath, Uttarakhand, PIN: 246422</p>
       </div>
-      <button className={landingStyles.bookNowBtn} onClick={() => window.location.href = '/contact'}>Book a table now</button>
+      <Link href="/contact" className={landingStyles.bookNowBtn}>Book a table now</Link>
       
     </div>
   );
