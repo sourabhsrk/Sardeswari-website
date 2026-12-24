@@ -1,0 +1,9 @@
+.ridge {
+  position: absolute;
+  inset: auto 0 -1px;
+  display: block;
+  width: 100%;
+  height: clamp(70px, 13vw, 170px);
+  overflow: visible; /* wide screens scale the peaks past the box */
+  pointer-events: none;
+}

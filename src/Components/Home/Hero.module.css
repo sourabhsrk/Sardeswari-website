@@ -1,0 +1,62 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 56%, #f0591f 0, #dd3322 24%, transparent 58%),
+    var(--red);
+}
+.hero > svg { z-index: 1; bottom: 140px; height: 170px; }
+/* Solid ground under the peaks, behind the address and dock. */
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 141px; background: var(--night); }
+
+/* Phone: name, thali, actions in one screen, with the thali taking whatever height is left. */
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(330px, 1fr) auto;
+  min-height: 100svh;
+  padding-top: var(--header);
+  padding-bottom: calc(14px + var(--dock));
+}
+.intro { text-align: center; }
+.intro h1 { font-size: clamp(2.75rem, 15.4vw, 8rem); line-height: 1; }
+.slogan { font-size: var(--text-m); font-weight: 500; }
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: var(--text-s);
+  text-decoration: none;
+}
+.rating span:last-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / 0.5); }
+.stars { display: inline-flex; font-size: 18px; color: var(--haldi); }
+
+.thali { position: relative; z-index: 2; display: grid; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+.actions { position: relative; z-index: 2; display: grid; gap: 12px; padding-top: 12px; text-align: center; }
+.buttons { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; }
+.buttons :global(.btn) { padding: 0 12px; }
+.actions address { font-size: var(--text-s); line-height: 1.45; }
+
+@media (min-width: 1024px) {
+  .hero { background: radial-gradient(circle at 70% 48%, #f0591f 0, #dd3322 22%, transparent 52%), var(--red); }
+  .grid {
+    grid-template: 1fr auto auto 1fr / minmax(0, 0.82fr) minmax(0, 1fr);
+    column-gap: 24px;
+    min-height: max(100svh, 680px);
+    padding-bottom: 40px;
+  }
+  .intro { grid-area: 2 / 1; text-align: left; }
+  .intro h1 { font-size: clamp(4rem, 6.4vw, 6rem); margin-left: -0.04em; }
+  .slogan { font-size: 1.5rem; margin-top: 12px; }
+  .rating { margin-top: 8px; font-size: var(--text-m); }
+  .actions { grid-area: 3 / 1; justify-items: start; text-align: left; gap: 20px; padding-top: 24px; }
+  .buttons { display: flex; }
+  .buttons :global(.btn) { padding: 0 28px; }
+  .thali { grid-area: 1 / 2 / 5 / 3; margin: 0 -60px 0 -40px; padding: 0; }
+  .hero > svg { bottom: -1px; height: 200px; z-index: 0; }
+  .hero::after { display: none; }
+}

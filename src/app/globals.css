@@ -1,192 +1,126 @@
+/* Signboard red, marigold and night maroon: the colours of the restaurant front and logo. */
+:root {
+  --red: #c4122b;
+  --red-deep: #9c0b20;
+  --night: #26060d;
+  --night-2: #3d0c17;
+  --marigold: #ff9a1f;
+  --haldi: #ffc94a;
+  --rice: #fbf6f5;
+  --ink: #2a0a10;
+  --ink-soft: #6d4a50;
+  --leaf: #1f7a38;
+  --line: rgb(42 10 16 / 0.14);
+  --line-light: rgb(255 255 255 / 0.18);
+
+  --gutter: 20px;
+  --wide: 1240px;
+  --dock: 0px;
+  --header: 84px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.25rem;
+  --title: clamp(2.375rem, 1.6rem + 3.6vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: var(--night);
+}
+
 body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
+  margin: 0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--text-m);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--rice);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.container {
-    position: relative;
-    height: 100vh;
-    width: 100vw;
-    /* overflow-x: hidden; */
+h1, h2, h3, p, ul, address, blockquote, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+a { color: inherit; }
+img, video { max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.bgVideo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the video covers the container */
-    z-index: -2; /* Makes sure the video is behind the content */
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
 }
 
-.content {
-    z-index: 1; /* Ensures content is above the background video */
-    position: relative;
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-nav {
-    font-size: 20px;
-    font-weight: bold;
-    height: 110px;
-    width: 100%;
-    z-index: 999;
-    position: fixed;
-    top: 0;
+.title { font-size: var(--title); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--marigold);
+  color: var(--night);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease), background-color 0.2s;
+}
+.btn:active { transform: scale(0.96); }
+.btn.ghost {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+@media (hover: hover) {
+  .btn:hover { background: var(--haldi); }
+  .btn.ghost:hover { background: rgb(255 255 255 / 0.12); }
 }
 
-.stickyNav {
-    background-color: rgb(0,0,0,0.6);
-    transition: backdrop-filter 0.3s ease;
-    backdrop-filter: blur(8px);
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-nav ul {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    list-style: none;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+/* Phones and tablets navigate from the dock, so every page keeps room for it. */
+@media (max-width: 1023px) {
+  :root { --dock: calc(72px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 768px) {
+  :root { --gutter: 40px; }
 }
 
-nav li {
-    height: 110px;
-    padding-top: 5px;
-}
-
-nav li:first-child {
- margin-right: auto;
-}
-
-@media screen and (min-width: 1275px) {
-    nav li:first-child {
-        margin-right: auto;
-        margin-left: 5%;
-    }
-    
-    nav li:nth-last-child(2) {
-        margin-right: 5%;
-    }
-}
-
-nav a {
-    height: 100%;
-    padding: 0 30px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    color: #FFFFFF;
-    letter-spacing: 2px;
-}
-
-nav a:hover {
-    color: darkorange;
-}
-
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Dark transparent overlay */
-    z-index: -1;
-}
-
-.sideBar {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100vh;
-    width: 280px;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    box-shadow: -10px 0 10px rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
-}
-
-.hideSideBar {
-    display: none;
-}
-
-@media(max-width: 1100px){
-    .hideOnMobile {
-        display: none;
-    }
-}
-
-@media(min-width: 1100px) {
-    .hideOnDesktop {
-        display: none;
-    }
-}
-
-@media(max-width: 420px) {
-    .sideBar {
-        width: 100%;
-        align-items: center;
-    }
-    .sideBar li {
-        height: 95px;
-        padding-top: 0;
-    }
-}
-
-@keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-}
-
-.sideBar li {
-    opacity: 0;
-    animation: slideDown 0.5s ease forwards;
-}
-
-.sideBar li:nth-child(1) {
-    animation-delay: 0s;
-}
-.sideBar li:nth-child(2) {
-    animation-delay: 0.1s;
-}
-.sideBar li:nth-child(3) {
-    animation-delay: 0.2s;
-}
-.sideBar li:nth-child(4) {
-    animation-delay: 0.3s;
-}
-.sideBar li:nth-child(5) {
-    animation-delay: 0.4s;
-}
-.sideBar li:nth-child(6) {
-    animation-delay: 0.5s;
-}
-.sideBar li:nth-child(7) {
-    animation-delay: 0.6s;
-}
-  
- 
-/* Menu / close icons in the navbar */
-.navIcon {
-    font-size: 35px;
-    color: #FFFFFF;
-    padding: 30px;
-    box-sizing: content-box;
-}
-@media (min-width: 600px) {
-    .navIcon {
-        font-size: 40px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

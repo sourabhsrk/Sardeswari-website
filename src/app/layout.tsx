@@ -1,11 +1,23 @@
-import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mukta, Yatra_One } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/Components/Navbar";
+import Header from "@/Components/Shell/Header";
+import Dock from "@/Components/Shell/Dock";
+import Footer from "@/Components/Shell/Footer";
+import PlateSheet from "@/Components/Plate/PlateSheet";
 import { Analytics } from "@vercel/analytics/react";
 
 // Self-hosted by Next.js: no request to Google, no layout shift while loading.
-const openSans = Open_Sans({ subsets: ["latin"], display: "swap" });
+// Yatra One is drawn after hand-painted Indian signboards; Mukta is its quiet partner for reading.
+const display = Yatra_One({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-display" });
+const body = Mukta({ weight: ["400", "500", "700"], subsets: ["latin"], display: "swap", variable: "--font-body" });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#c4122b",
+};
 
 export const metadata: Metadata = {
   title: "Best Restaurant in Badrinath | Sardeswari Restaurant",
@@ -41,15 +53,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* Playwrite DE Grund (hero slogan) is not in this Next.js version's font list, so it still loads from Google. Only weight 400 is used. */}
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-        <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@400&display=swap" rel="stylesheet"/>
-      </head>
-      <body className={openSans.className}>
-        <Navbar />
+      <body className={`${display.variable} ${body.variable}`}>
+        <Header />
         {children}
+        <Footer />
+        <Dock />
+        <PlateSheet />
         <Analytics />
       </body>
     </html>

@@ -1,0 +1,23 @@
+{
+    "pureVeg": {
+        "title": "Pure vegetarian"
+    },
+    "thalis": {
+        "title": "Thalis from across India"
+    },
+    "groups": {
+        "title": "Tables for big groups"
+    },
+    "yourWay": {
+        "title": "Cooked your way"
+    },
+    "takeAway": {
+        "title": "Dine in or take away"
+    },
+    "hygiene": {
+        "title": "Clean and hygienic"
+    },
+    "washroom": {
+        "title": "Washroom for travellers"
+    }
+}

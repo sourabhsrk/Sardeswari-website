@@ -1,0 +1,14 @@
+.section { padding: 72px 0; color: var(--night); background: var(--marigold); }
+.grid { display: grid; gap: 40px; }
+.words { display: grid; gap: 20px; }
+.words blockquote { font-family: var(--font-display); font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem); line-height: 1.16; }
+.words figcaption { line-height: 1.4; }
+.words strong { display: block; font-size: var(--text-l); }
+.more { justify-self: start; padding-block: 8px; font-weight: 700; text-underline-offset: 5px; }
+.photo { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--night); }
+.photo img { object-fit: cover; }
+@media (min-width: 1024px) {
+  .section { padding: 120px 0; }
+  .grid { grid-template-columns: 1.35fr 1fr; gap: 88px; align-items: center; }
+  .words { gap: 28px; }
+}

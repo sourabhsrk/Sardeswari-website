@@ -1,0 +1,52 @@
+.job { padding-block: 40px 110px; }
+.job p { max-width: 24em; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); line-height: 1.4; }
+
+.contact { display: grid; gap: 40px; padding-block: 24px 80px; }
+.details { display: grid; gap: 40px; }
+.details h2 { margin-bottom: 14px; font-size: 2rem; color: var(--red); }
+.details address { margin-bottom: 18px; font-size: var(--text-l); }
+.phones { display: grid; gap: 8px; }
+.phones a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  color: #fff;
+  background: var(--red);
+  transition: transform 0.3s var(--ease), background-color 0.2s;
+}
+.phones a:active { transform: scale(0.97); }
+.phones svg { color: var(--haldi); }
+@media (hover: hover) { .phones a:hover { background: var(--red-deep); } }
+.map { width: 100%; height: 420px; border: 0; border-radius: 24px; background: #e6dcdc; }
+
+.about { display: grid; gap: 32px; padding-block: 24px 72px; }
+.story { display: grid; gap: 16px; }
+.story h2 { color: var(--red); }
+.lead { font-size: var(--text-l); line-height: 1.5; }
+.front { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+.front img { object-fit: cover; }
+.body { display: grid; gap: 18px; max-width: 68ch; }
+
+.aims { padding: 64px 0 72px; color: var(--night); background: var(--marigold); }
+.aims > div { display: grid; gap: 44px; }
+.aims h2 { margin: 8px 0 6px; font-size: 2.5rem; }
+.aims section { font-size: var(--text-l); line-height: 1.5; }
+.aims img { height: 34px; width: auto; }
+
+@media (min-width: 1024px) {
+  .contact { grid-template-columns: 1fr 1.25fr; gap: 72px; padding-block: 40px 120px; }
+  .map { height: 100%; min-height: 600px; }
+  .phones { grid-template-columns: 1fr 1fr; }
+  .phones a { font-size: 1.25rem; gap: 12px; }
+  .about { grid-template-columns: 1fr 1fr; gap: 56px 72px; padding-block: 48px 120px; align-items: center; }
+  .body { grid-column: 1 / -1; max-width: none; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .aims { padding: 100px 0; }
+  .aims > div { grid-template-columns: 1fr 1fr; gap: 88px; }
+}
