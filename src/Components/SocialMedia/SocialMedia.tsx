@@ -1,4 +1,5 @@
 'use client';
+import Image from "next/image";
 import "./SocialMediaStyles.css";
 import InstagramIcon from '@mui/icons-material/Instagram';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -24,7 +25,17 @@ export default function SocialMedia() {
       </div>
       <div className="mediaImages">
         {footerMedia?.map((filename,ind)=>{
-            return <img key={ind} src={`/SocialMediaImages/${filename}.jpg`} alt="media"/>
+            return (
+              <div key={ind} className="mediaImage">
+                <Image
+                  src={`/SocialMediaImages/${filename}.jpg`}
+                  alt="Sardeswari restaurant Instagram post"
+                  fill
+                  sizes="(max-width: 500px) 50vw, 17vw"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            )
         })}
       </div>
     </div>

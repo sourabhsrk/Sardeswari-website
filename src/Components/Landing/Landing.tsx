@@ -1,5 +1,6 @@
 "use client";
 import { Typewriter } from "react-simple-typewriter";
+import Link from "next/link";
 import landingStyles from "./Landing.module.css";
 import StarIcon from "@mui/icons-material/Star";
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -43,7 +44,7 @@ export default function Landing() {
         <p className={landingStyles.addressStyles}>Near Devlok Chowk, Across Nanda Devi</p>
         <p className={landingStyles.addressStyles}>Badrinath, Uttarakhand, PIN: 246422</p>
       </div>
-      <button className={landingStyles.bookNowBtn} onClick={() => window.location.href = '/contact'}>Book a table now</button>
+      <Link href="/contact" className={landingStyles.bookNowBtn}>Book a table now</Link>
       
     </div>
   );

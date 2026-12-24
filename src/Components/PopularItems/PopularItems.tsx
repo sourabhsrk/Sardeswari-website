@@ -1,4 +1,5 @@
 'use client';
+import Link from "next/link";
 import ItemCard from "../Common/ItemCard";
 import PopItemStyles from "./PopularItems.module.css";
 import menuItems from "../../../public/cms/MenuItems.model.json";
@@ -19,7 +20,7 @@ export default function PopularItems() {
               <p>Make sure you try out the most loved menu items.</p>
             </div>
             <div className={PopItemStyles.MoreItemBtn}>
-              <button className={PopItemStyles['button-28']} onClick={()=>window.location.href="/menu"}>See More Items</button>
+              <Link href="/menu" className={PopItemStyles['button-28']}>See More Items</Link>
             </div>
           </div>
         </div>

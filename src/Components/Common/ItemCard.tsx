@@ -1,7 +1,7 @@
 import * as React from 'react';
+import Image from 'next/image';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 
@@ -17,12 +17,15 @@ export default function ItemCard(props: ItemCardProps) {
   return (
     <Card sx={{ width: '100%', maxWidth: '300px', borderRadius: '8px', height: '370px' }}>
       <CardActionArea>
-        <CardMedia
-          component="img"
-          height="180"
-          image={props?.item?.imgsrc}
-          alt={props?.item?.altTxt}
-        />
+        <div style={{ position: 'relative', height: '180px' }}>
+          <Image
+            src={props?.item?.imgsrc}
+            alt={props?.item?.altTxt}
+            fill
+            sizes="300px"
+            style={{ objectFit: 'cover' }}
+          />
+        </div>
         <CardContent>
           <Typography gutterBottom variant="h5" component="div">
             {props?.item?.name}

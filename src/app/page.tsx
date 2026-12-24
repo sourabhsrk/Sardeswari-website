@@ -14,6 +14,8 @@ export default function Home() {
         autoPlay
         loop
         muted
+        playsInline
+        preload="metadata"
         disablePictureInPicture
         className="bgVideo"
       >

@@ -21,6 +21,8 @@
 }
 
 .readMoreBtn {
+  display: inline-block;
+  text-decoration: none;
   align-items: center;
   appearance: button;
   background-color: #bd3336;

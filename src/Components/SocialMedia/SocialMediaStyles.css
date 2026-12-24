@@ -29,12 +29,13 @@
     overflow-x: hidden;
     flex-wrap: wrap;
 }
-.mediaImages img {
+.mediaImage {
+    position: relative;
     width: calc(100% / 6);
     height: 200px;
 }
 @media(max-width: 500px) {
-    .mediaImages img {
+    .mediaImage {
         width: calc(100% / 2);
     }
 }
