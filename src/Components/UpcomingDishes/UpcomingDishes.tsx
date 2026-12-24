@@ -6,7 +6,7 @@ export default function UpcomingDishes() {
   return (
     <Link href="/menu" className={styles.upcomingBanner} aria-label="Upcoming new dishes: Pahadi Thali and Chur Chur Naan. View menu.">
       <Image
-        src="/UpcomingDishes1.png"
+        src="/UpcomingDishes1.jpg"
         alt="Upcoming new dishes: Pahadi Thali and Chur Chur Naan, coming soon to our menu"
         width={1344}
         height={756}

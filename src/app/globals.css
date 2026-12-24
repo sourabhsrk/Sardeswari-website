@@ -40,7 +40,7 @@ nav {
 .stickyNav {
     background-color: rgb(0,0,0,0.6);
     transition: backdrop-filter 0.3s ease;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(8px);
 }
 
 nav ul {
