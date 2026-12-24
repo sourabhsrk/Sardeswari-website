@@ -1,0 +1,157 @@
+.layout { min-height: 100svh; padding-block: 20px 80px; }
+@media (min-width: 1024px) { .layout { scroll-margin-top: calc(var(--header) - 20px); } }
+
+.tools { display: contents; }
+.search {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 10px var(--gutter);
+  background: var(--rice);
+}
+.search svg { position: absolute; left: calc(var(--gutter) + 14px); font-size: 22px; color: var(--ink-soft); pointer-events: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px 0 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+.search input::placeholder { color: var(--ink-soft); }
+.search button {
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--red);
+}
+
+.rail {
+  position: sticky;
+  z-index: 20;
+  top: 67px;
+  display: flex;
+  gap: 8px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 2px var(--gutter) 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--rice);
+  box-shadow: 0 1px 0 var(--line);
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail li { flex: none; }
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 16px 4px 4px;
+  border-radius: 26px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #fff;
+  transition: background-color 0.25s, color 0.25s;
+}
+.rail img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.rail a[aria-current] { color: #fff; background: var(--red); }
+
+.budget { display: flex; gap: 8px; margin-top: 16px; }
+.budget button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-size: var(--text-s);
+  font-weight: 500;
+  background: none;
+}
+.budget button[aria-pressed="true"] { border-color: var(--ink); color: #fff; background: var(--ink); }
+.found { min-height: 1.6em; margin-top: 8px; font-weight: 500; }
+.found button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+
+.note { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+/* The green dot-in-a-square that marks vegetarian food in India. */
+.veg { flex: none; width: 18px; height: 18px; border: 2px solid var(--leaf); border-radius: 3px; background: radial-gradient(circle, var(--leaf) 0 4px, transparent 4.6px); }
+
+.section { scroll-margin-top: 134px; padding-top: 40px; }
+.section h2 { font-size: 2.25rem; color: var(--red); }
+.dish {
+  display: grid;
+  grid-template-columns: 1fr 116px;
+  gap: 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.dish[hidden], .section[hidden] { display: none; }
+.info h3 { font-family: inherit; font-weight: 700; font-size: var(--text-l); line-height: 1.25; }
+.price { font-weight: 700; color: var(--red); }
+.price span { margin-left: 12px; font-weight: 400; color: var(--ink-soft); }
+.desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  font-size: var(--text-s);
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink-soft);
+}
+.desc[aria-expanded="true"] { -webkit-line-clamp: none; }
+.side { display: grid; justify-items: center; align-content: start; }
+.side img { width: 116px; height: 116px; object-fit: cover; border-radius: 18px; }
+.side > :last-child { margin-top: -22px; box-shadow: 0 0 0 3px var(--rice); }
+
+.chosen { animation: chosen 1.5s var(--ease); }
+@keyframes chosen {
+  0% { transform: perspective(900px) rotateX(-95deg); background: var(--haldi); box-shadow: 0 0 0 12px var(--haldi); border-radius: 6px; }
+  45% { transform: perspective(900px) rotateX(0); }
+  70% { background: var(--haldi); box-shadow: 0 0 0 12px var(--haldi); border-radius: 6px; }
+}
+
+@media (min-width: 768px) {
+  .dishes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .dish { grid-template-columns: 1fr 140px; }
+  .side img { width: 140px; height: 140px; }
+}
+@media (min-width: 1024px) {
+  .layout { display: grid; grid-template-columns: 270px 1fr; gap: 64px; padding-block: 40px 120px; }
+  .tools {
+    position: sticky;
+    top: calc(var(--header) + 16px);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - var(--header) - 32px);
+  }
+  .search, .rail { position: relative; top: 0; margin: 0; padding: 0; box-shadow: none; }
+  .search { flex-wrap: wrap; }
+  .search svg { left: 14px; top: 13px; }
+  .search input, .search button { flex: 1 0 100%; }
+  .rail { flex-direction: column; gap: 2px; order: 3; overflow-y: auto; scrollbar-width: thin; }
+  .rail a { background: none; border-radius: 14px; }
+  .rail img { width: 36px; height: 36px; }
+  .budget { order: 1; margin: 0; gap: 6px; }
+  .budget button { flex: 1; padding: 0 4px; white-space: nowrap; }
+  .found { order: 2; margin: 0; }
+  .found:not(:has(button)) { display: none; }
+  .section { scroll-margin-top: calc(var(--header) + 8px); }
+  .section h2 { font-size: 3rem; }
+}
+@media (hover: hover) { .rail a:hover:not([aria-current]) { background: rgb(196 18 43 / 0.08); } }

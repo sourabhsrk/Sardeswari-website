@@ -1,55 +1,30 @@
-import Landing from "@/Components/Landing/Landing";
-import Owner from "@/Components/Owner/Owner";
-import PopularItems from "@/Components/PopularItems/PopularItems";
-import SeparationImage from "@/Components/SeparationImage/SeparationImage";
-import Services from "@/Components/Services/Services";
-import SocialMedia from "@/Components/SocialMedia/SocialMedia";
-import Testimonials from "@/Components/Testimonials/Testimonials";
-import UpcomingDishes from "@/Components/UpcomingDishes/UpcomingDishes";
+import Hero from "@/Components/Home/Hero";
+import Kitchen from "@/Components/Home/Kitchen";
+import Owner from "@/Components/Home/Owner";
+import Services from "@/Components/Home/Services";
+import Social from "@/Components/Home/Social";
+import Testimonials from "@/Components/Home/Testimonials";
+import TopPicks from "@/Components/Home/TopPicks";
+import Upcoming from "@/Components/Home/Upcoming";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/",
+  "Best Vegetarian Restaurant in Badrinath | Sardeswari",
+  "Pure vegetarian restaurant in Badrinath since 1983. Punjabi, Marwari, Gujarati and South Indian thalis, dosa, paneer and Chinese. Call to book a table.",
+);
 
 export default function Home() {
   return (
-    <div className="container">
-      <video 
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        disablePictureInPicture
-        className="bgVideo"
-      >
-        <source src="/landingVideo.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <div className="overlay"></div>
-      <main className="content">
-        <section id='hero'>
-          <Landing />
-        </section>
-        <section id='upcomingDishes'>
-          <UpcomingDishes />
-        </section>
-        <section id='popularItems'>
-          <PopularItems />
-        </section>
-        <section id='owner'>
-          <Owner/>
-        </section>
-        <section id='services'>
-          <Services/>
-        </section>
-        <section>
-          <SeparationImage/>
-        </section>
-        <section id='testimonials'>
-          <Testimonials/>
-        </section>
-        <section id='socialMedia'>
-          <SocialMedia/>
-        </section>
-      </main>
-    </div>
-  
+    <main>
+      <Hero />
+      <Upcoming />
+      <TopPicks />
+      <Kitchen />
+      <Owner />
+      <Services />
+      <Testimonials />
+      <Social />
+    </main>
   );
 }

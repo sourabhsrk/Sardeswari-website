@@ -1,15 +1,31 @@
-import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mukta, Yatra_One } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/Components/Navbar";
+import Header from "@/Components/Shell/Header";
+import Dock from "@/Components/Shell/Dock";
+import Footer from "@/Components/Shell/Footer";
+import PlateSheet from "@/Components/Plate/PlateSheet";
+import JsonLd from "@/Components/Common/JsonLd";
+import { restaurantData, siteUrl } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
 
 // Self-hosted by Next.js: no request to Google, no layout shift while loading.
-const openSans = Open_Sans({ subsets: ["latin"], display: "swap" });
+// Yatra One is drawn after hand-painted Indian signboards; Mukta is its quiet partner for reading.
+const display = Yatra_One({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-display" });
+const body = Mukta({ weight: ["400", "500", "700"], subsets: ["latin"], display: "swap", variable: "--font-body" });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#c4122b",
+};
+
+// Each page sets its own title and description; these cover any page that does not, such as "not found".
 export const metadata: Metadata = {
-  title: "Best Restaurant in Badrinath | Sardeswari Restaurant",
-  description: "We are serving the best food in Badrinath. Enjoy the finest South Indian, North Indian, Indo-Chinese, Marwari, Gujarati and Punjabi dishes.",
+  metadataBase: new URL(siteUrl),
+  title: "Sardeswari Restaurant, Badrinath",
+  description: "Pure vegetarian restaurant in Badrinath since 1983, serving Indian, South Indian and Chinese food.",
   keywords: ["Best vegetarian restaurant in Badrinath", "Gujrati, Punjabi Food in Badrinath", "Best Dosa", "Best Aloo Paratha", "Best Chole Bhature", "Best Coffee"],
   icons: {
     icon: "/favicon.png",
@@ -19,19 +35,6 @@ export const metadata: Metadata = {
     index: true, // Allow indexing
     follow: true, // Allow following links on the page
   },
-  openGraph: {
-    title: "Best Restaurant in Badrinath | Sardeswari Restaurant",
-  description: "We are serving the best food in Badrinath. Enjoy the finest South Indian, North Indian, Indo-Chinese, Marwari, Gujarati and Punjabi dishes.",
-    url: "https://www.sardeswari.in",
-    siteName: "Sardeswari Restaurant",
-    images: [
-      {
-        url: "https://www.sardeswari.in/SocialMediaImages/media12.jpg",
-        alt: "Restaurant Image",
-      },
-    ],
-    type: "website"
-  }
 };
 
 export default function RootLayout({
@@ -41,15 +44,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* Playwrite DE Grund (hero slogan) is not in this Next.js version's font list, so it still loads from Google. Only weight 400 is used. */}
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-        <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@400&display=swap" rel="stylesheet"/>
-      </head>
-      <body className={openSans.className}>
-        <Navbar />
+      <body className={`${display.variable} ${body.variable}`}>
+        <Header />
         {children}
+        <Footer />
+        <Dock />
+        <PlateSheet />
+        <JsonLd data={restaurantData} />
         <Analytics />
       </body>
     </html>

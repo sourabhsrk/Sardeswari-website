@@ -1,0 +1,40 @@
+.section { padding: 72px 0 80px; background: var(--rice); }
+.section h2 { color: var(--red); }
+.track {
+  --edge: max(var(--gutter), calc((100vw - var(--wide)) / 2));
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 4px var(--edge) 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) transparent;
+}
+.track li { flex: 0 0 min(84vw, 400px); scroll-snap-align: start; }
+.track figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 64px 22px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--line), 0 14px 34px rgb(42 10 16 / 0.07);
+}
+.track figure::before {
+  content: "“";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--marigold);
+}
+.track blockquote { flex: 1; overflow-wrap: anywhere; }
+.track figcaption { margin-top: 20px; line-height: 1.35; }
+.track strong { display: block; }
+.track figcaption span { font-size: var(--text-s); color: var(--ink-soft); }
+@media (min-width: 1024px) { .section { padding: 110px 0; } .track { gap: 22px; margin-top: 44px; } }

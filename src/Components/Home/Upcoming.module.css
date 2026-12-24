@@ -1,0 +1,15 @@
+.section { padding: 40px 0 88px; color: #fff; background: var(--night); overflow: hidden; }
+.grid { display: grid; gap: 32px; }
+.copy { display: grid; gap: 12px; }
+.tag { justify-self: start; padding: 3px 12px; border-radius: 8px; font-weight: 700; color: var(--night); background: var(--haldi); }
+.lead { font-size: var(--text-l); line-height: 1.4; color: var(--haldi); }
+.photo { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; }
+/* The left third of the artwork carries baked-in text that is unreadable on a phone. The same words are set beside it. */
+.photo img { object-fit: cover; object-position: 73% 50%; }
+
+@media (min-width: 768px) { .photo { aspect-ratio: 1.16; } .photo img { object-position: 100% 50%; } }
+@media (min-width: 1024px) {
+  .section { padding: 72px 0 130px; }
+  .grid { grid-template-columns: 0.8fr 1fr; gap: 72px; align-items: center; }
+}
+.keep { white-space: nowrap; }

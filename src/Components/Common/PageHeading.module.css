@@ -1,0 +1,20 @@
+.heading {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(300px, 46svh, 520px);
+  overflow: hidden;
+  color: #fff;
+  background: var(--night);
+}
+.photo { object-fit: cover; animation: settle 1.6s var(--ease); }
+@keyframes settle { from { transform: scale(1.12); } }
+.heading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(38 6 13 / 0.85), rgb(38 6 13 / 0.2) 70%, rgb(38 6 13 / 0.55));
+}
+.inner { position: relative; z-index: 1; padding-bottom: clamp(76px, 12vw, 150px); }
+.inner h1 { font-size: clamp(3rem, 2rem + 6vw, 6.5rem); }
+.heading svg { z-index: 1; }

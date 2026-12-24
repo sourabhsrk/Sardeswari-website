@@ -1,0 +1,29 @@
+/* Matches the black table in the photo, so the picture has no visible edge. */
+.section { position: relative; padding: 72px 0 0; color: #fff; background: #17151a; overflow: hidden; }
+.photo { position: absolute; inset: auto 0 0; height: 240px; }
+.photo img { object-fit: cover; object-position: 88% 50%; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#17151a, transparent 45%); }
+.inner { position: relative; padding-bottom: 240px; }
+.heading { margin-bottom: 20px; font-size: var(--text-l); color: var(--marigold); }
+.list li {
+  padding-block: 7px;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 7.6vw, 2.5rem);
+  line-height: 1.12;
+  color: rgb(255 255 255 / 0.72);
+  transform-origin: 0 50%;
+  transition: color 0.35s, transform 0.5s var(--ease), text-shadow 0.35s;
+}
+.list li[data-lit] { color: var(--haldi); transform: scale(1.04); text-shadow: 0 0 28px rgb(255 154 31 / 0.55); }
+
+@media (min-width: 1024px) {
+  .section { padding: 96px 0; }
+  .photo { inset: 0; height: auto; }
+  .photo img { object-position: 100% 50%; }
+  .photo::after { background: linear-gradient(90deg, #17151a 30%, rgb(23 21 26 / 0.82) 46%, transparent 74%); }
+  .inner { padding-bottom: 0; }
+  .list li { max-width: 560px; font-size: 2.75rem; }
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .list li:hover { color: var(--haldi); }
+}
