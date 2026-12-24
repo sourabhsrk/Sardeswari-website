@@ -1,6 +1,13 @@
 import Image from "next/image";
 import PageHeading from "@/Components/Common/PageHeading";
 import styles from "../pages.module.css";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/about",
+  "About Us: Serving Badrinath Since 1983 | Sardeswari Restaurant",
+  "Sardeswari Restaurant was started in Badrinath in 1983 by the Ranakoti family. Read our story, and what we believe about food, hygiene and hospitality.",
+);
 
 export default function page() {
   return (

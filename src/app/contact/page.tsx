@@ -2,6 +2,13 @@ import PageHeading from "@/Components/Common/PageHeading";
 import { PhoneIcon, PinIcon } from "@/Components/Common/Icons";
 import { directionsLink, phones, telLink } from "@/lib/site";
 import styles from "../pages.module.css";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/contact",
+  "Contact, Address and Directions | Sardeswari, Badrinath",
+  "Call Sardeswari Restaurant to book a table, or get directions. We are near Devlok Chowk, across Nanda Devi, Badrinath, Uttarakhand 246422.",
+);
 
 export default function page() {
   return (
