@@ -1,8 +1,7 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import MenuIcon from '@mui/icons-material/Menu';
-import CloseIcon from '@mui/icons-material/Close';
+import { MenuIcon, CloseIcon } from "./Common/Icons";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -21,13 +20,12 @@ export default function Navbar() {
         }
       };
   
-      window.addEventListener('scroll', handleScroll);
+      window.addEventListener('scroll', handleScroll, { passive: true });
       return () => {
         window.removeEventListener('scroll', handleScroll);
       };
     }, []);
 
-    const IconStyle = {fontSize: {xs: '35px', sm: '40px'}, color: '#FFFFFF', p: '30px'};
     const isBtnActive = (path: string): boolean => {
       return pathname === path;
     }
@@ -41,10 +39,10 @@ export default function Navbar() {
             <li className="hideOnMobile"><Link href="/gallery" style={{color: isBtnActive('/gallery') ? 'darkOrange': ''}}>Gallery</Link></li>
             <li className="hideOnMobile"><Link href="/contact" style={{color: isBtnActive('/contact') ? 'darkOrange': ''}}>Contact</Link></li>
             <li className="hideOnMobile"><Link href="/job" style={{color: isBtnActive('/job') ? 'darkOrange': ''}}>Job</Link></li>
-            <li className="hideOnDesktop" onClick={()=>setShowSideBar(true)}><MenuIcon sx={IconStyle}/></li>
+            <li className="hideOnDesktop" onClick={()=>setShowSideBar(true)}><MenuIcon className="navIcon"/></li>
         </ul>
         <ul className={showSideBar ? 'sideBar' : 'hideSideBar'}>
-            <li onClick={()=>setShowSideBar(false)}><CloseIcon sx={IconStyle}/></li>
+            <li onClick={()=>setShowSideBar(false)}><CloseIcon className="navIcon"/></li>
             <li><Link href="/" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/') ? 'darkOrange': ''}}>Home</Link></li>
             <li><Link href="/about" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/about') ? 'darkOrange': ''}}>About Us</Link></li>
             <li><Link href="/menu" onClick={()=>setShowSideBar(false)} style={{color: isBtnActive('/menu') ? 'darkOrange': ''}}>Our Menu</Link></li>

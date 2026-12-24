@@ -1,5 +1,5 @@
 import './ServicesStyles.css'
-import CheckIcon from '@mui/icons-material/Check';
+import { CheckIcon } from '../Common/Icons';
 
 export default function Services() {
     type ServCardPropstypes = {
@@ -7,7 +7,7 @@ export default function Services() {
     }
     const ServCard = ({ service}: ServCardPropstypes) => {
         return <div className='service'>
-            <CheckIcon sx={{color: 'green'}}/>
+            <CheckIcon size={24} color="green"/>
             <p>{service}</p>
         </div>
     }

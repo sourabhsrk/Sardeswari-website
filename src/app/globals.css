@@ -178,3 +178,15 @@ nav a:hover {
 }
   
  
+/* Menu / close icons in the navbar */
+.navIcon {
+    font-size: 35px;
+    color: #FFFFFF;
+    padding: 30px;
+    box-sizing: content-box;
+}
+@media (min-width: 600px) {
+    .navIcon {
+        font-size: 40px;
+    }
+}

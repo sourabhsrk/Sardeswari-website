@@ -1,11 +1,8 @@
 'use client';
 import Image from "next/image";
 import "./GalleryStyles.css";
-import { useState } from "react";
-import { Modal } from "@mui/material";
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
+import { useEffect, useRef, useState } from "react";
+import { PlayIcon, CloseRoundedIcon, ZoomInIcon } from "../Common/Icons";
 
 type Layout = "" | "wide" | "tall" | "big";
 type GalleryItem = { src: string; alt: string; layout: Layout };
@@ -61,6 +58,15 @@ const isVideo = (src: string) => src.endsWith(".mp4");
 
 export default function Gallery() {
   const [currentItem, setCurrentItem] = useState<GalleryItem | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Open/close the native <dialog> (gives the backdrop, Escape key and focus trap for free).
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (currentItem && !dialog.open) dialog.showModal();
+    if (!currentItem && dialog.open) dialog.close();
+  }, [currentItem]);
 
   return (
     <section className="galleryContent">
@@ -88,21 +94,21 @@ export default function Gallery() {
             />
             <span className="gallery-overlay" aria-hidden="true">
               {isVideo(item.src) ? (
-                <span className="gallery-play"><PlayArrowRoundedIcon /></span>
+                <span className="gallery-play"><PlayIcon /></span>
               ) : (
-                <span className="gallery-zoom"><ZoomInRoundedIcon /></span>
+                <span className="gallery-zoom"><ZoomInIcon /></span>
               )}
             </span>
           </button>
         ))}
       </div>
 
-      <Modal
-        open={!!currentItem}
-        onClose={() => setCurrentItem(null)}
-        aria-label={currentItem?.alt ?? "Gallery item"}
+      <dialog
+        ref={dialogRef}
         className="modal"
-        slotProps={{ backdrop: { sx: { backgroundColor: "rgba(0, 0, 0, 0.85)" } } }}
+        aria-label={currentItem?.alt ?? "Gallery item"}
+        onClose={() => setCurrentItem(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) setCurrentItem(null); }}
       >
         <div
           className="modalImgContainer"
@@ -123,7 +129,7 @@ export default function Gallery() {
             />
           ))}
         </div>
-      </Modal>
+      </dialog>
     </section>
   );
 }

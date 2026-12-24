@@ -1,0 +1,32 @@
+/* Matches the previous MUI Card look without shipping MUI. */
+.card {
+    width: 100%;
+    max-width: 300px;
+    height: 370px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #FFF;
+    box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+}
+.imageBox {
+    position: relative;
+    height: 180px;
+}
+.image {
+    object-fit: cover;
+}
+.content {
+    padding: 16px;
+}
+.name {
+    margin: 0 0 0.35em;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.334;
+}
+.description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.43;
+    color: rgba(0, 0, 0, 0.6);
+}

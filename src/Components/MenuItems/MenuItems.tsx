@@ -1,43 +1,32 @@
 import "./MenuItemsStyles.css";
 import MenuItemCard from "../Common/MenuItemCard";
 import MenuCms from "../../../public/cms/MenuItems.model.json";
-import { Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/material";
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { MenuItemType} from "@/types/commonTypes";
+import { ExpandMoreIcon } from "../Common/Icons";
+import { MenuItemType } from "@/types/commonTypes";
 
+type MenuSection = { heading: string; value: Record<string, MenuItemType> };
+
+// Native <details>/<summary> sections: expand and collapse with no JavaScript.
+// Images inside a closed section are lazy, so they only load when it is opened.
 export default function MenuItems() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const itemCards = (key: string, item: any, defaultExpanded: boolean) => {
-    return (
-      <Accordion
-        defaultExpanded={defaultExpanded}
-        slotProps={{ transition: { unmountOnExit: true } }}
-        sx={{backgroundColor: '#F9F9F9'}}
-        key={key}
-      >
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          aria-controls="panel1-content"
-          id="panel1-header"
-        >
-          <Typography component="h2" sx={{fontSize: { xs: '24px', md: '30px'}, fontFamily: 'inherit', fontWeight: '600'}}>{item?.heading}</Typography>
-        </AccordionSummary>
-        <AccordionDetails>
-          <div className="itemContainer">
-            {item?.value && (Object.entries(item.value) as [string, MenuItemType][])?.map(([key, item]: [string, MenuItemType]) => {
-              return <MenuItemCard key={key} item={item} />;
-            })}
-          </div>
-        </AccordionDetails>
-      </Accordion>
-    )
-  }
   return (
     <div className="menuPage">
       <p className="note">Note: All the Dishes are pure vegetarian.</p>
-      {Object.entries(MenuCms)?.map(([key,item], index)=>{
-        return itemCards(key,item,index === 0);
-      })}
+      {(Object.entries(MenuCms) as [string, MenuSection][]).map(([key, section], index) => (
+        <details key={key} className="menuSection" open={index === 0}>
+          <summary className="menuSectionSummary">
+            <h2 className="menuSectionHeading">{section.heading}</h2>
+            <ExpandMoreIcon className="menuSectionIcon" />
+          </summary>
+          <div className="menuSectionDetails">
+            <div className="itemContainer">
+              {Object.entries(section.value).map(([itemKey, item]) => (
+                <MenuItemCard key={itemKey} item={item} />
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
     </div>
   );
 }

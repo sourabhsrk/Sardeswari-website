@@ -122,9 +122,19 @@
 
 /* Full view */
 .modal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+}
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+/* Stop the page scrolling behind the open popup */
+body:has(.modal[open]) {
+    overflow: hidden;
 }
 .modalImgContainer {
     position: relative;
@@ -144,6 +154,9 @@
     max-height: 100%;
     border-radius: 10px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.modalClose svg {
+    font-size: 24px;
 }
 .modalClose {
     position: absolute;

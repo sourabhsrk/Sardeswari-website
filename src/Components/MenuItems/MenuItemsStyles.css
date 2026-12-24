@@ -5,6 +5,55 @@
     margin: 0;
     padding: 20px;
 }
+
+/* Collapsible menu sections (styled like the previous MUI accordion) */
+.menuSection {
+    background-color: #F9F9F9;
+    box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    transition: margin 0.2s ease;
+}
+.menuSection[open] {
+    margin: 16px 0;
+}
+.menuSectionSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    cursor: pointer;
+    list-style: none;
+}
+.menuSectionSummary::-webkit-details-marker {
+    display: none;
+}
+.menuSectionSummary:focus-visible {
+    outline: 2px solid #BD3336;
+    outline-offset: -2px;
+}
+.menuSectionHeading {
+    margin: 12px 0;
+    font-size: 30px;
+    font-weight: 600;
+}
+.menuSectionIcon {
+    font-size: 24px;
+    color: rgba(0, 0, 0, 0.54);
+    transition: transform 0.2s ease;
+}
+.menuSection[open] .menuSectionIcon {
+    transform: rotate(180deg);
+}
+.menuSectionDetails {
+    padding: 8px 16px 16px;
+}
+@media (max-width: 900px) {
+    .menuSectionHeading {
+        font-size: 24px;
+    }
+}
 .menuItemCard {
     display: flex;
     width: calc((100% / 2) - 40px);
@@ -35,6 +84,9 @@
     display: flex;
     align-items: center;
     margin: 8px 0;
+}
+.rupeeIcon {
+    font-size: 14px;
 }
 
 .itemQuantity {
@@ -95,6 +147,9 @@
     }
     .itemPrice {
         margin: 5px 0;
+        font-size: 12px;
+    }
+    .rupeeIcon {
         font-size: 12px;
     }
     .itemQuantity {
